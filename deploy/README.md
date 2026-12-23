@@ -12,7 +12,8 @@ multi-PC + mobile remote control.
 
 Install on ECS:
 ```bash
-sudo install -m 600 deploy/headscale/config.yaml /etc/headscale/config.yaml
+sudo install -m 640 -o root -g headscale deploy/headscale/config.yaml /etc/headscale/config.yaml
+sudo chown -R headscale:headscale /var/lib/headscale
 sudo install -m 644 deploy/Caddyfile /etc/caddy/Caddyfile
 sudo systemctl reload caddy
 sudo systemctl restart headscale
